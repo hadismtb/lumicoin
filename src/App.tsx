@@ -10,7 +10,7 @@ function App() {
         </h2>
         <button
           onClick={toggle}
-          className="mt-4 rounded-lg border border-border px-4 py-2 text-sm"
+          className="mt-4 rounded-lg border border-border px-4 py-2 text-sm bg-primary"
         >
           Theme: {theme}
         </button>
