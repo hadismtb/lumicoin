@@ -1,1 +1,37 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --background: #F6F7FB;
+    --card: #FFFFFF;
+    --border: #E4E7F0;
+    --foreground: #0B1020;
+    --muted: #5B6478;
+    --up: #059669;
+    --down: #E11D48;
+}
+
+.dark {
+    --background: #0B1020;
+    --card: #121A30;
+    --border: #222B45;
+    --foreground: #FFFFFF;
+    --muted: #9AA3B8;
+    --up: #34D399;
+    --down: #FB7185;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-card: var(--card);
+    --color-border: var(--border);
+    --color-foreground: var(--foreground);
+    --color-muted: var(--muted);
+    --color-up: var(--up);
+    --color-down: var(--down);
+}
+
+@layer base {
+    body { @apply bg-background text-foreground; }
+}
