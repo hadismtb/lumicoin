@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
 
 function getInitialTheme(): Theme {
   const saved = localStorage.getItem("theme");
@@ -20,5 +20,5 @@ export function useTheme() {
     setTheme((prevTheme) => (prevTheme === "dark" ? "light" : "dark"));
   };
 
-  return { theme, toggle };
+  return { theme, toggle, setTheme };
 }
