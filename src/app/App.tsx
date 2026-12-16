@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router";
 import AppShell from "@/components/layout/AppShell";
 import Placeholder from "@/pages/Placeholder";
+import NotFound from "@/pages/NotFound.tsx";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="alerts" element={<Placeholder title="Alerts" />} />
         <Route path="settings" element={<Placeholder title="Settings" />} />
       </Route>
+      <Route path="*" element={<NotFound/>}/>
     </Routes>
   );
 }

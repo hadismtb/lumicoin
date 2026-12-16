@@ -29,7 +29,7 @@ export default function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             className={`rounded-[7px] px-3 py-1.5 text-[13px] font-medium transition-colors  cursor-pointer ${
               active
-                ? "bg-foreground/10 text-foreground"
+                ? "bg-active text-foreground"
                 : "text-muted hover:text-foreground"
             }`}
           >

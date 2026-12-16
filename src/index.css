@@ -12,6 +12,7 @@
   --down: #e11d48;
   --primary: #ff8524;
   --primary-foreground: #0b1020;
+  --surface-active: rgba(11, 16, 32, 0.1);
 }
 
 .dark {
@@ -24,6 +25,7 @@
   --down: #fb7185;
   --primary: #ff9849;
   --primary-foreground: #0b1020;
+  --surface-active: #1A2342;
 }
 
 @theme inline {
@@ -38,6 +40,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --font-sans: "Inter Variable", sans-serif;
   --font-display: "Poppins", sans-serif;
+  --color-active: var(--surface-active);
 }
 
 @layer base {

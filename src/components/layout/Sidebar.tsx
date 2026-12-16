@@ -25,7 +25,7 @@ export default function Sidebar() {
           className={({ isActive }) =>
             `rounded-lg px-3 py-2.5 text-sm ${
               isActive
-                ? "bg-foreground/10 text-foreground"
+                ? "bg-active text-foreground"
                 : "text-muted hover:text-foreground"
             }`
           }
