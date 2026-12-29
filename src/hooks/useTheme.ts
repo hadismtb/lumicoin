@@ -1,24 +1,10 @@
-import { useEffect, useState } from "react";
+import { useThemeStore, type Theme } from "@/store/themeStore";
 
-export type Theme = "light" | "dark";
-
-function getInitialTheme(): Theme {
-  const saved = localStorage.getItem("theme");
-  if (saved === "light" || saved === "dark") return saved;
-  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
+export type { Theme };
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const toggle = () => {
-    setTheme((prevTheme) => (prevTheme === "dark" ? "light" : "dark"));
-  };
-
-  return { theme, toggle, setTheme };
+  const theme = useThemeStore((s) => s.theme);
+  const setTheme = useThemeStore((s) => s.setTheme);
+  const toggle = () => setTheme(theme === "dark" ? "light" : "dark");
+  return { theme, setTheme, toggle };
 }
