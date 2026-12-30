@@ -3,6 +3,7 @@ import type { Coin } from "../types";
 import PriceChange from "./PriceChange";
 import Skeleton from "@/components/feedback/Skeleton.tsx";
 import Sparkline from "@/features/market/components/Sparkline.tsx";
+import { Link } from "react-router";
 
 type Props = {
   coins: Coin[];
@@ -59,7 +60,9 @@ function CoinRow({ coin }: { coin: Coin }) {
       <td className="p-3">
         <div className="flex items-center gap-3">
           <img src={coin.image} alt="" className="size-7 rounded-full" />
-          <span className="font-medium">{coin.name}</span>
+          <Link to={`/market/${coin.id}`} className="font-medium">
+            {coin.name}
+          </Link>
           <span className="text-xs uppercase text-muted">{coin.symbol}</span>
         </div>
       </td>
